@@ -3,6 +3,7 @@
 opravit:
 zkusit upravit označený taby ctrl (asi nejde?)
 float web app panel
+vnitří čára u tab tiles
 
 */
 
@@ -406,7 +407,7 @@ button.ToolbarButton-Button[name="TilingToggle"] { /* FIXING SPACE NEXT TO TAB T
     box-shadow: none;
 }
 
-#tabs-container .resize .tab-strip, #tabs-container .resize .tab-position, #tabs-container .resize .toolbar-tabbar {
+.tabs-top #tabs-container .resize .tab-strip, .tabs-top #tabs-container .resize .tab-position, .tabs-top #tabs-container .resize .toolbar-tabbar {
     margin: 0px 2px; /* ADDING SPACE NEXT TO TABS CONTAINER PART 1 - TABSTOP */
 }
 
@@ -467,10 +468,15 @@ button.ToolbarButton-Button[name="TilingToggle"] { /* FIXING SPACE NEXT TO TAB T
     margin-top: 6px;
 } 
 
-@media not (prefers-contrast: more) { /* HIDE TAB SCROLLBAR */
+@media not (prefers-contrast: more) { /* HIDE SCROLLBAR */
     ::-webkit-scrollbar {
-      display: none;
+        display: none;
     }
+}
+
+#tabs-container:is(.left, .right) .tab-strip { /* FIX SCROLLING STOPS WORKING AFTER TOGGLING AUTOHIDE + HIDE TAB SCROLLBAR */
+    overflow-y: auto !important;
+    scrollbar-width: none;
 }
 
 #tabs-tabbar-container {
@@ -552,6 +558,12 @@ button.ToolbarButton-Button[name="TilingToggle"] { /* FIXING SPACE NEXT TO TAB T
     padding: 0px; /* REMOVED PADDING FROM ARROW BUTTON IN TAB GROUP */
 }
 
+@media (resolution: 1.25dppx) { /* FIXING GAP BETWEEN TAB GROUP AND ITS ARROW AT 125% SCALING */
+    #tabs-tabbar-container:is(.left, .right) .tab-position.accordion-toggle-arrow {
+        translate: 0 -0.35px;
+    }
+}
+
 #browser .tab-position .tab:not(.marked) + svg .stack-frame {
     stroke: transparent; /* BORDER COLOR OF TAB GROUP */
 }
@@ -604,8 +616,8 @@ button.ToolbarButton-Button[name="TilingToggle"] { /* FIXING SPACE NEXT TO TAB T
 
 #tabs-tabbar-container.horizontal-pinned-tabs:is(.left, .right):not(.tabs-hover-collapsed) .pinned-group {
     --pin-gap: max(var(--densityGap), 1px); /* SPACE BETWEEN PINNED TABS */
-    --pin-inset-left: -2px;  /* FIXING SPACE NEXT TO PINNED TABS GROUP PART 1 */
-    --pin-inset-right: 2px;  /* FIXING SPACE NEXT TO PINNED TABS GROUP PART 2 */
+    --pin-inset-left: 0px;  /* FIXING SPACE NEXT TO PINNED TABS GROUP PART 1 */
+    --pin-inset-right: 0px;  /* FIXING SPACE NEXT TO PINNED TABS GROUP PART 2 */
     --pin-col: 0;
     --pin-cols: 4;
 }
@@ -705,6 +717,12 @@ button.ToolbarButton-Button[name="TilingToggle"] { /* FIXING SPACE NEXT TO TAB T
     min-width: 44px;
 }
 
+@media (resolution: 1.25dppx) { /* FIXES FOR 125% SCALING */
+    #switch > .toolbar { /* CENTERING SIDEBAR ICONS */
+        translate: 0.5px 0;
+    }
+}
+
 #panels-container { /* FIXING SIDEBAR PART 3 */
     background-color: transparent;
 }
@@ -723,10 +741,6 @@ button.ToolbarButton-Button[name="TilingToggle"] { /* FIXING SPACE NEXT TO TAB T
 
 #panels-container.left:not(.icons) .panel-group, #panels-container.left.icons:not(:has(.SlideBar)) {
     border-right: none; /* HIDE WEIRD BORDER IN SIDEBAR - TABSRIGHT */
-}
-
-.toolbar-vertical .toolbar-extensions:not(:empty) {
-    padding-left: 5px; /* FIXING POSITION OF EXTENSIONS IN SIDEBAR */
 }
 
 .ExtensionToggleIcon.ExtensionToggleIcon--Expanded {
@@ -1536,6 +1550,12 @@ select:enabled:not([multiple], [size]), .SpeedDialView-Settings .VivaldiSelector
 
 .WorkspacePopup-Items .workspace-item-wrapper .title .tab-count, .WorkspacePopup-Items .this-window .title .tab-count {
     color: var(--colorFg); /* FONT COLOR OF NUMBER OF TABS */
+}
+
+@media (resolution: 1.25dppx) { /* FIXES FOR 125% SCALING */
+    #tabs-tabbar-container:is(.left, .right) .tab .stack-counter { /* FIXING VERTICAL POSITION OF TAB COUNT IN TAB GROUP */
+        translate: 0 -1px;
+    }
 }
 
 .button-popup-right.button-popup-arrow-dark:before {
